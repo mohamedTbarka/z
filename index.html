@@ -3,12 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z, an operating system</title>
-<meta name="description" content="Z is a small operating system written from scratch for 64-bit PCs. Its prompt is a compiler, its daemons are the mlouk of the Gnawa night, and its programs find the mathematics in Moroccan tradition.">
+<title>Z, a hobby operating system written from scratch</title>
+<meta name="description" content="Z is a hobby x86-64 operating system written from scratch in the spirit of TempleOS: ring 0, one address space, a compiler for a prompt, and Moroccan tradition.">
+<link rel="canonical" href="https://mohamedtbarka.github.io/z/">
 <meta name="theme-color" content="#1B1F27">
-<meta property="og:title" content="Z, an operating system">
-<meta property="og:description" content="Written from scratch for 64-bit PCs. One address space, ring 0, and a prompt that compiles.">
-<meta property="og:image" content="img/desktop.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Z">
+<meta property="og:url" content="https://mohamedtbarka.github.io/z/">
+<meta property="og:title" content="Z, a hobby operating system written from scratch">
+<meta property="og:description" content="Z is a hobby x86-64 operating system written from scratch in the spirit of TempleOS: ring 0, one address space, a compiler for a prompt, and Moroccan tradition.">
+<meta property="og:image" content="https://mohamedtbarka.github.io/z/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The letter Z in large pixels beside a Z window drawing a geomantic shield.">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Z, a hobby operating system written from scratch">
+<meta name="twitter:description" content="Z is a hobby x86-64 operating system written from scratch in the spirit of TempleOS: ring 0, one address space, a compiler for a prompt, and Moroccan tradition.">
+<meta name="twitter:image" content="https://mohamedtbarka.github.io/z/img/og.png">
+<meta name="twitter:image:alt" content="The letter Z in large pixels beside a Z window drawing a geomantic shield.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Z",
+  "alternateName": "Z operating system",
+  "description": "Z is a hobby x86-64 operating system written from scratch in the spirit of TempleOS: ring 0, one address space, a compiler for a prompt, and Moroccan tradition.",
+  "url": "https://mohamedtbarka.github.io/z/",
+  "image": "https://mohamedtbarka.github.io/z/img/og.png",
+  "screenshot": ["https://mohamedtbarka.github.io/z/img/desktop.png", "https://mohamedtbarka.github.io/z/img/raml.png", "https://mohamedtbarka.github.io/z/img/riad.png"],
+  "applicationCategory": "Operating system",
+  "operatingSystem": "x86-64 PC with BIOS firmware",
+  "programmingLanguage": ["C", "x86-64 assembly", "ZC"],
+  "keywords": "hobby operating system, osdev, TempleOS, x86-64, ring 0, compiler, Moroccan tradition"
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231B1F27'/%3E%3Cpath fill='%23F0D070' d='M0 0h7v1H0zM0 1h2v1H0zM5 1h2v1H5zM0 2h1v1H0zM4 2h2v1H4zM3 3h2v1H3zM2 4h2v1H2zM6 4h1v1H6zM1 5h2v1H1zM5 5h2v1H5zM0 6h7v1H0z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +65,11 @@
 
 <div class="hero">
   <div class="hero-head">
-    <h1>Z</h1>
-    <p class="lede">A small operating system, written from scratch for 64-bit PCs. Everything runs in ring 0, in one address space, and the prompt is a compiler: each line you type becomes machine code and runs.</p>
+    <div class="big" aria-hidden="true">Z</div>
+    <div>
+      <h1><span class="sr">Z, </span>a hobby operating system, written from scratch</h1>
+      <p class="lede">Z is written for 64-bit PCs in the spirit of TempleOS. Everything runs in ring 0, in one address space, and the prompt is a compiler: each line you type becomes machine code and runs.</p>
+    </div>
   </div>
 
   <div class="win term" id="term">
