@@ -342,6 +342,7 @@ footer {
 }
 footer p { max-width: 70ch; margin: 0 0 .6em; }
 footer p:first-child { font: 16px/24px var(--z); color: var(--white); margin-bottom: 16px; }
+footer .contact { color: var(--text); font-size: 1.0625rem; margin-bottom: 1.2em; }
 
 /* Malika's incense, bottom right of the desktop */
 .incense {
