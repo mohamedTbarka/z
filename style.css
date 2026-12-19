@@ -58,6 +58,7 @@ a:hover { text-decoration-color: var(--gold); }
 .bar nav { display: flex; gap: 24px; white-space: nowrap; }
 .bar nav a { color: var(--text); text-decoration: none; }
 .bar nav a:hover { color: var(--white); }
+.bar nav a[href="#contact"] { color: var(--gold); }
 .said {
   margin-left: auto;
   min-width: 0;
@@ -332,6 +333,21 @@ figcaption .run { display: block; margin: 12px 0 0; }
 .places img { display: block; width: 100%; height: auto; }
 .places figcaption { margin-top: 12px; }
 
+/* the door: where to write */
+.door {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 22px;
+  background: var(--ink);
+  border: 2px solid var(--frame);
+  box-shadow: 6px 6px 0 var(--bar);
+  color: var(--gold);
+  font: 24px/32px var(--z);
+  text-decoration: none;
+}
+.door:hover { background: var(--frame); color: var(--white); }
+.door:active { box-shadow: 2px 2px 0 var(--bar); transform: translate(4px, 4px); }
+
 footer {
   max-width: 1232px;
   margin: 160px auto 0;
@@ -342,7 +358,6 @@ footer {
 }
 footer p { max-width: 70ch; margin: 0 0 .6em; }
 footer p:first-child { font: 16px/24px var(--z); color: var(--white); margin-bottom: 16px; }
-footer .contact { color: var(--text); font-size: 1.0625rem; margin-bottom: 1.2em; }
 
 /* Malika's incense, bottom right of the desktop */
 .incense {
@@ -373,6 +388,7 @@ footer .contact { color: var(--text); font-size: 1.0625rem; margin-bottom: 1.2em
   h2 { font-size: 24px; line-height: 32px; }
   section { padding-top: 88px; }
   .places { grid-template-columns: minmax(0, 1fr); }
+  .door { font-size: 16px; line-height: 24px; padding: 12px 16px; }
   .zpre, .sectors { font-size: 12px; line-height: 16px; }
   .court thead { display: none; }
   .court tr { display: block; border-top: 1px solid var(--frame-dim); padding: 12px 0; }

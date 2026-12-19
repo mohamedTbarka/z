@@ -871,6 +871,7 @@ const keepers = {
   khzana: [2, 'hello buried in the khzana'],
   night: [6, '75 pages read 1 times: the baraka is whole'],
   shams: (() => { const k = KINGS[new Date().getDay()]; return k[4] ? [k[4] === 'Mimoun' ? 5 : 0, `${k[0]}: the king of the day is ${k[1]}; ${k[4]} presides`] : [1, `${k[0]}: the king of the day is ${k[1]}`]; })(),
+  contact: [1, 'the door is open: write in the discussions'],
   places: [8, (() => { const h = new Date().getHours(); return `incense burns; the hour is ${h >= 19 || h < 6 ? 'night' : 'day'}`; })()],
 };
 const heard = new Set();
