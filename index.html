@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z, an operating system</title>
+<meta name="description" content="Z is a small operating system written from scratch for 64-bit PCs. Its prompt is a compiler, its daemons are the mlouk of the Gnawa night, and its programs find the mathematics in Moroccan tradition.">
+<meta name="theme-color" content="#1B1F27">
+<meta property="og:title" content="Z, an operating system">
+<meta property="og:description" content="Written from scratch for 64-bit PCs. One address space, ring 0, and a prompt that compiles.">
+<meta property="og:image" content="img/desktop.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231B1F27'/%3E%3Cpath fill='%23F0D070' d='M0 0h7v1H0zM0 1h2v1H0zM5 1h2v1H5zM0 2h1v1H0zM4 2h2v1H4zM3 3h2v1H3zM2 4h2v1H2zM6 4h1v1H6zM1 5h2v1H1zM5 5h2v1H5zM0 6h7v1H0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/z8.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="z" href="#top" aria-label="Z, back to the top">Z</a>
+  <nav aria-label="Sections">
+    <a href="#language">Language</a>
+    <a href="#mlouk">Mlouk</a>
+    <a href="#khzana">Khzana</a>
+    <a href="#night">Programs</a>
+    <a href="#shams">Shams</a>
+    <a href="#places">Places</a>
+  </nav>
+  <span class="said" id="said" aria-hidden="true"></span>
+  <div class="lozenges" id="lozenges" role="group" aria-label="The mlouk: press one to hear its tune"></div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="hero-head">
+    <h1>Z</h1>
+    <p class="lede">A small operating system, written from scratch for 64-bit PCs. Everything runs in ring 0, in one address space, and the prompt is a compiler: each line you type becomes machine code and runs.</p>
+  </div>
+
+  <div class="win term" id="term">
+    <div class="title"><span>Terminal</span><button class="close" id="close" aria-label="Close the program and go back to the prompt" hidden>x</button></div>
+    <div class="tbody" id="tbody">
+      <div id="out" aria-live="polite"></div>
+      <label class="line" id="line"><span class="ps" aria-hidden="true">Z&gt; </span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Z prompt: type a line of ZC and press Enter"></label>
+    </div>
+    <canvas id="scr" width="800" height="400" hidden aria-label="Program output"></canvas>
+  </div>
+  <p class="under">The real prompt compiles to x86-64. This one imitates it in your browser, and knows a part of what Z knows.</p>
+</div>
+
+<section id="language" aria-labelledby="h-language">
+  <h2 id="h-language">One address space, one language</h2>
+  <div class="split">
+    <div class="prose">
+      <p>Z has no shell apart from its language. ZC looks like C, with <span class="zw">I64</span>, <span class="zw">U8</span>, pointers, <span class="zw">if</span> and <span class="zw">while</span>. The compiler turns each line into x86-64 code, places it next to the kernel and calls it. A function defined at the prompt is a command from then on, and every function in the system can be called from the prompt, the ones that draw windows and the ones that talk to the disk.</p>
+      <p>The programs Z starts with are kept as source inside the kernel and compiled at boot. <span class="zw">Edit("lila");</span> opens the Lila program itself, and F5 compiles the change into the running system.</p>
+      <p>The idea comes from TempleOS, the operating system of Terry A. Davis: one address space, ring 0 for everything, a compiler for a shell. Z keeps the idea and leaves the style, and fills the house with Moroccan tradition and with mathematics.</p>
+    </div>
+    <div class="win small" aria-label="A session at the Z prompt">
+      <div class="title"><span>Terminal</span></div>
+<pre class="zpre"><span class="g">Z&gt;</span> I64 Sq(I64 n) { return n * n; }
+<span class="g">Z&gt;</span> "%d\n", Sq(12);
+144
+<span class="g">Z&gt;</span> Spawn("Mandel;");
+<span class="g">Z&gt;</span> At("23:00", "Lila;");
+<span class="d">Jilali opens Lila; at 23:00</span>
+<span class="g">Z&gt;</span> Edit("hello");
+<span class="d">hello buried in the khzana</span></pre>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Boot</dt><dd>Its own boot sector and a second stage, a graphics mode from the BIOS, then long mode.</dd></div>
+    <div><dt>Size</dt><dd>About 12,000 lines of C, assembly and ZC, and no library.</dd></div>
+    <div><dt>Screen</dt><dd>Windows composed 30 times a second, 8&times;8 characters, each pixel doubled on a 1080p display.</dd></div>
+    <div><dt>Tasks</dt><dd>Up to 32, cooperative, and taken back at every ZC loop so that no program holds the machine.</dd></div>
+    <div><dt>Disk</dt><dd>ATA disks, read and written in PIO mode.</dd></div>
+  </dl>
+</section>
+
+<section id="mlouk" aria-labelledby="h-mlouk">
+  <h2 id="h-mlouk">The mlouk keep the house</h2>
+  <button class="run" data-run="Mlouk;" type="button">Z&gt; Mlouk;</button>
+  <div class="prose">
+    <p>At a Gnawa lila, the night ceremony of Morocco, the spirits called the mlouk come one after another, each with its colour, its music and its incense. In Z they are the daemons: tasks without a window, started at boot, each with one job for the whole system, chosen after its nature in the tradition. Their lozenges sit in the top bar of Z, and of this page, and what they say shows there for a few seconds.</p>
+  </div>
+
+  <table class="court">
+    <thead><tr><th scope="col">Mlk</th><th scope="col">In the lila</th><th scope="col">In Z</th></tr></thead>
+    <tbody id="court"></tbody>
+  </table>
+
+  <div class="prose">
+    <p>A daemon of your own is a ZC function that loops for ever. Chamharouch, king and judge of the djinn, starts it and raises it when it falls, after one second, then four, then nine, and banishes it at the fourth fall in a minute.</p>
+  </div>
+
+  <figure class="fig wide">
+    <img src="img/desktop.png" width="960" height="540" alt="The Z desktop: the top bar with ten coloured lozenges, a terminal listing the court of the mlouk, and an incense burner whose smoke rises at the right." loading="lazy">
+    <figcaption><span class="cmd">Mlouk;</span>The court on a Saturday, when Mimoun presides. Malika's incense burns at the right; its smoke takes the colour of whoever spoke last.</figcaption>
+  </figure>
+</section>
+
+<section id="khzana" aria-labelledby="h-khzana">
+  <h2 id="h-khzana">Files are buried treasure</h2>
+  <button class="run" data-run="Khzana;" type="button">Z&gt; Khzana;</button>
+  <div class="split">
+    <div class="prose">
+      <p>Buried treasure, they say in Morocco, is guarded by djinn. In Z the treasure is your files, and two of the mlouk guard it.</p>
+      <p>Bouderbala buries each file the editor saves within two seconds, reads it back to check what the disk kept, and digs every file up at the next boot. The Chorfa read the fingerprint of each one every minute, and of every page of the kernel's code every ten seconds.</p>
+      <p>Without a disk there is no khzana: the editor then says the file lives in memory only, and Bouderbala says which <span class="zw">Format(n);</span> would keep it. Format refuses a disk that starts with a boot sector, Z's own or another system's.</p>
+    </div>
+    <div class="win small" aria-label="How a khzana is laid out on its disk">
+      <div class="title"><span>Disk 1, a khzana</span></div>
+      <table class="sectors">
+        <tr><th scope="row">sector 0</th><td>left alone</td></tr>
+        <tr><th scope="row">sector 1</th><td><span class="gold">ZKHZANA1</span>, the mark</td></tr>
+        <tr><th scope="row">sectors 2 to 9</th><td>the directory: 64 names, sizes and fingerprints</td></tr>
+        <tr><th scope="row">from sector 16</th><td>64 places of 256 KiB, one for each file</td></tr>
+      </table>
+      <p class="zpre d">The data goes down first, the directory entry after it: a file is never listed before it is whole.</p>
+    </div>
+  </div>
+</section>
+
+<section id="night" aria-labelledby="h-night">
+  <h2 id="h-night">The mathematics of the Moroccan night</h2>
+  <button class="run" data-run="Programs;" type="button">Z&gt; Programs;</button>
+  <div class="prose">
+    <p>Most of the programs take something from Moroccan tradition and look for the mathematics inside it. The names, colours and stories belong to the tradition; the numbers are computed, and checked a second way.</p>
+  </div>
+
+  <figure class="fig" id="fig-lila">
+    <img src="img/lila.png" width="804" height="414" alt="Lila: a table of eight spirits with their colours, values and best acts, beside a white flame for Jilali." loading="lazy">
+    <figcaption><span class="cmd">Lila;</span>The night of the seven colours as a Markov decision process. Each spirit is restless, listening or appeased, and six acts lead to the next state by chance: rhythm, incense, the veil, a gift, orange-flower water, calling the next spirit. Bellman's equation is solved in front of you, and a guembri line quickens through the night.</figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-knots">
+    <img src="img/knots.png" width="804" height="414" alt="Knots: a cord with eleven knots across the top, and a trefoil drawn in gold with its Jones polynomial below." loading="lazy">
+    <figcaption><span class="cmd">Knots;</span>The cord of eleven knots, each undone with a verse of the last two suras. Every knot is a closed braid, from the trefoil to the torus knot 8<sub>19</sub>. Its Jones polynomial, summed over all 2<sup>n</sup> ways of opening the crossings, says when the cord is free.</figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-salt">
+    <img src="img/salt.png" width="804" height="414" alt="Salt: a grid with walls of stone and grains of salt around a sleeper, and the Betti numbers of the complex on the right." loading="lazy">
+    <figcaption><span class="cmd">Salt;</span>A ring of salt against the jinn, by homology. Salt and stone make a cubical complex; its two boundary matrices, reduced over the field of two elements, give the pieces and the rings. Euler's formula checks the count, and so does a flood from the edge.</figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-talisman">
+    <img src="img/talisman.png" width="804" height="414" alt="Talisman: a 4 by 4 magic square in Eastern Arabic digits, a star traced through its cells, and two Latin squares in colour." loading="lazy">
+    <figcaption><span class="cmd">Talisman;</span>The magic square of a word, as scholars made them from Baghdad to Fes. The letters are numbers, the abjad, and their sum is what every row, column and diagonal adds up to. Squares of order 4 to 9 are built over finite fields from two orthogonal Latin squares, shown beside them.</figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-jadwal">
+    <img src="img/jadwal.png" width="804" height="414" alt="Jadwal: a lattice of diamond cells with numbers in Eastern Arabic digits, the cords of the weave in gold." loading="lazy">
+    <figcaption><span class="cmd">Jadwal;</span>The table of a word, woven of cord: the letters decide where the cords cross over and under. The determinant of the link comes from the Goeritz matrix and, for order 3, from Kauffman's bracket at A = e<sup>i&pi;/4</sup>.</figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-hjab">
+    <img src="img/hjab.png" width="804" height="414" alt="Hjab: a hexagon of paper with coloured arrows on its sides, and the homology of the surface it folds into." loading="lazy">
+    <figcaption><span class="cmd">Hjab;</span>The paper of a word, its sides sewn together in pairs. The Euler characteristic and the homology say which closed surface it makes, sphere, torus, Klein bottle or projective plane, and whether the paper has two sides or only one.</figcaption>
+  </figure>
+</section>
+
+<section id="shams" aria-labelledby="h-shams">
+  <h2 id="h-shams">The sun of knowledge</h2>
+  <div class="prose">
+    <p>The <i>Shams al-Ma'arif</i> of al-Buni is the best known book of letter magic. Z reads it the way Edmond Doutt&eacute; did in <i>Magie et religion dans l'Afrique du Nord</i> (Algiers, 1909), and keeps what is left once the magic is taken away: arithmetic, astronomy and history. Page numbers in Z are Doutt&eacute;'s.</p>
+  </div>
+
+  <figure class="fig" id="fig-raml">
+    <img src="img/raml.png" width="804" height="414" alt="Raml: sixteen lines of dots in the sand on the left, and the shield of sixteen geomantic figures on the right, the judge in gold." loading="lazy">
+    <figcaption><span class="cmd">Raml;</span>The geomancy of the sand. Sixteen lines of points, odd or even, give four mothers, and the rest of the shield follows by adding figures line by line, which is the exclusive or of four bits. The judge always has an even number of points, and the screen says why.<button class="run" data-run="Raml;" type="button">Cast the sand in the prompt</button></figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-buduh">
+    <img src="img/buduh.png" width="804" height="414" alt="Buduh: the 3 by 3 magic square of 15 with letters in its corners, and a 4 by 4 square being filled by the search." loading="lazy">
+    <figcaption><span class="cmd">Buduh;</span>The square of 15, whose even corners spell b-d-w-h, the word of a thousand amulets. Beside it Z counts every 4&times;4 magic square: 7040, or 880 up to turns and mirrors, the number Fr&eacute;nicle de Bessy found by hand in 1693.<button class="run" data-run="Buduh;" type="button">Show the square in the prompt</button></figcaption>
+  </figure>
+
+  <figure class="fig" id="fig-manazil">
+    <img src="img/manazil.png" width="804" height="414" alt="Manazil: a ring of 28 letters for the 28 mansions of the moon, Earth at the centre and tonight's moon on its circle." loading="lazy">
+    <figcaption><span class="cmd">Manazil;</span>The 28 letters on the 28 mansions of the moon, the fourteen luminous letters in gold, and tonight's moon placed from the machine's clock.</figcaption>
+  </figure>
+
+  <ul class="more">
+    <li><span class="cmd">Zairja;</span> A wheel of letters after the zairja of Sidi Bel Abbes, patron of Marrakech. Each letter of a question turns the inner wheel by its value and the letter under it comes out, like the rotor of a cipher machine.</li>
+    <li><button class="run" data-run='Nim("m7md", "3li");' type="button">Nim("m7md", "3li");</button> Two names weighed by the calculation of the nim, which Ibn Khaldun gives for two kings at war. Over the 81 pairs of remainders the rule favours the attacker 40 times.</li>
+    <li><button class="run" data-run="Kings;" type="button">Kings;</button> The seven kings of the djinn, one for each day and planet. Two of them sit among the mlouk, and on their day they preside.</li>
+  </ul>
+</section>
+
+<section id="places" aria-labelledby="h-places">
+  <h2 id="h-places">Places</h2>
+  <div class="places">
+    <figure id="fig-riad">
+      <img src="img/riad.png" width="804" height="414" alt="Riad: a courtyard at night under green-tiled lobed arches, an orange tree, a lantern and a fountain." loading="lazy">
+      <figcaption><span class="cmd">Riad;</span>A night walk in the courtyard of a riad. Z lays the zellige of the walls itself before the walk begins.</figcaption>
+    </figure>
+    <figure id="fig-mosque">
+      <img src="img/mosque.png" width="804" height="414" alt="Mosque: rows of red and cream striped horseshoe arches on columns." loading="lazy">
+      <figcaption><span class="cmd">Mosque;</span>A hall of striped horseshoe arches, in three dimensions, up to the mihrab.</figcaption>
+    </figure>
+    <figure id="fig-zellige">
+      <img src="img/zellige.png" width="804" height="414" alt="Zellige: a pattern of blue octagons and white stars." loading="lazy">
+      <figcaption><span class="cmd">Zellige;</span>Star patterns made the way they were drawn: a tiling, two lines from the middle of every edge, then the glaze.</figcaption>
+    </figure>
+    <figure id="fig-sky">
+      <img src="img/sky.png" width="804" height="414" alt="Sky: the moon, prayer times for Mecca, the Hijri date and a compass." loading="lazy">
+      <figcaption><span class="cmd">Sky;</span>Tonight's moon, the Hijri date, the prayer times of twelve cities and the direction of Mecca, from the machine's clock.</figcaption>
+    </figure>
+    <figure id="fig-hira">
+      <img src="img/hira.png" width="804" height="414" alt="Hira: a grey mountain under a starry sky with a zigzag path, a crescent moon, and the Kaaba at its foot." loading="lazy">
+      <figcaption><span class="cmd">Hira;</span>A pilgrim climbs Jabal al-Nour by night to the cave, jumping the stones that roll down the path.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Z cannot be downloaded yet.</p>
+  <p>The pictures are Z running in QEMU, at its own size of 960&times;540. The prompt at the top of this page is an imitation in JavaScript.</p>
+  <p>The idea of one address space and a compiler for a shell comes from TempleOS, by Terry A. Davis (1969&ndash;2018). Edmond Doutt&eacute;'s <a href="https://archive.org/details/magie-et-religion-dans-l-afrique-du-nord"><i>Magie et religion dans l'Afrique du Nord</i></a> (1909) is in the public domain.</p>
+</footer>
+
+<canvas class="incense" id="incense" width="48" height="112" aria-hidden="true"></canvas>
+
+<script src="z.js"></script>
+</body>
+</html>
