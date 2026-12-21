@@ -465,7 +465,7 @@ const BUILTIN = {
 // Programs that run only in Z: where their picture is on this page.
 const IN_Z = {
   Lila: '#fig-lila', Knots: '#fig-knots', Salt: '#fig-salt', Talisman: '#fig-talisman', Jadwal: '#fig-jadwal',
-  Hjab: '#fig-hjab', Manazil: '#fig-manazil', Zairja: '#shams', Riad: '#fig-riad', Mosque: '#fig-mosque',
+  Hjab: '#fig-hjab', Ldoun: '#fig-ldoun', Manazil: '#fig-manazil', Zairja: '#shams', Riad: '#fig-riad', Mosque: '#fig-mosque',
   Zellige: '#fig-zellige', Sky: '#fig-sky', Hira: '#fig-hira', Ask: '', Ramadan: '', Top: '', Edit: '#language',
   Jelbana: '', Lines: '', Bounce: '', Paint: '', Tune: '', Spawn: '', DrawIt: '', Disks: '#khzana', Format: '#khzana',
   Forget: '#khzana', Run: '', Type: '', At: '', In: '', Jobs: '', Diwan: '#mlouk', Release: '#mlouk',
@@ -493,7 +493,7 @@ function help() {
   put('  Fib(n)  Sing("D4 F4 G4 A4*");  About("Raml");  Cls;\n\n', 15);
 }
 const PROGRAMS = [
-  ['The Moroccan night', [['Lila;', 'the night of the seven colours, decided by Bellman'], ['Knots;', 'eleven knots, undone by the Jones polynomial'], ['Salt;', 'a ring of salt against the jinn, by homology'], ['Talisman;', 'the magic square of a word, over finite fields'], ['Jadwal;', 'the table of a word, woven of knotted cord'], ['Hjab;', 'the paper of a word, folded into a surface']]],
+  ['The Moroccan night', [['Lila;', 'the night of the seven colours, decided by Bellman'], ['Knots;', 'eleven knots, undone by the Jones polynomial'], ['Salt;', 'a ring of salt against the jinn, by homology'], ['Talisman;', 'the magic square of a word, over finite fields'], ['Jadwal;', 'the table of a word, woven of knotted cord'], ['Hjab;', 'the paper of a word, folded into a surface'], ['Ldoun;', 'lead poured in water, melted by Ricci\'s flow']]],
   ['The sun of knowledge, as Doutte read it (1909)', [['Raml;', 'the sand of the geomancers: binary arithmetic'], ['Zairja;', 'a wheel of letters, after Sidi Bel Abbes'], ['Buduh;', 'the square of nine, and the 880 of sixteen'], ['Manazil;', 'the 28 letters on the mansions of the moon'], ['Kings;', 'the seven kings of the djinn, one a day'], ['Nim("m7md", "3li");', 'two names weighed by the nim']]],
   ['Places', [['Riad;', 'walk in a riad of Fes'], ['Mosque;', 'walk under the arcades'], ['Zellige;', "star patterns, by Hankin's method"], ['Sky;', 'prayer times, qibla, moon and Hijri date']]],
   ['Stories and games', [['Hira;', 'the climb to the cave'], ['Ask;', 'write, and read a verse'], ['Ramadan;', 'catch dates and crescents']]],
