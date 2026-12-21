@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z has no such page</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1F27">
+<link rel="stylesheet" href="/z/style.css">
+<style>
+  main { max-width: 44rem; margin: 0 auto; padding: 96px 16px 64px; }
+  pre { font: 16px/24px var(--z); color: var(--text); white-space: pre-wrap; margin: 0 0 32px; }
+  pre .g { color: var(--green); }
+  pre .d { color: var(--dim); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="z" href="/z/" aria-label="Z, the first page">Z</a>
+</header>
+<main>
+  <h1 class="sr">Z has no such page</h1>
+<pre><span class="g">Z&gt;</span> Open(<span id="what">"this page"</span>);
+<span class="d">Bouderbala: nothing is buried under that name</span></pre>
+  <p>This address leads nowhere. Everything Z has to show is on one page.</p>
+  <p><a class="door" href="/z/">Go to the first page</a></p>
+</main>
+<script>
+  // Show the address that was asked for, as text.
+  var p = location.pathname.replace(/^\/z\//, '').slice(0, 60);
+  if (p) document.getElementById('what').textContent = JSON.stringify(p);
+</script>
+</body>
+</html>
