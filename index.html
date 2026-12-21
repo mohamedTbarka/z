@@ -151,9 +151,11 @@
         <tr><th scope="row">sector 0</th><td>left alone</td></tr>
         <tr><th scope="row">sector 1</th><td><span class="gold">ZKHZANA1</span>, the mark</td></tr>
         <tr><th scope="row">sectors 2 to 9</th><td>the directory: 64 names, sizes and fingerprints</td></tr>
+        <tr><th scope="row">sector 10</th><td>its seal: a generation and a fingerprint</td></tr>
         <tr><th scope="row">from sector 16</th><td>64 places of 256 KiB, one for each file</td></tr>
+        <tr><th scope="row">after them</th><td>the directory a second time, and its seal</td></tr>
       </table>
-      <p class="zpre d">The data goes down first, the directory entry after it: a file is never listed before it is whole.</p>
+      <p class="zpre d">The data goes down first, the directory entry after it: a file is never listed before it is whole. The directory is written twice, one copy whole before the other is touched: a power cut leaves one of them to read.</p>
     </div>
   </div>
 </section>
