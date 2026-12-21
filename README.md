@@ -15,3 +15,7 @@ The pictures in `img/` are Z running in QEMU at 960x540.
 `z.js` imitates the prompt: a small reader for the same language, with a few of
 Z's programs (Raml, Mandel, Buduh, Nim, Kings, Mlouk). The real prompt compiles
 each line to x86-64.
+
+The page is at https://mohamedtbarka.github.io/z/. Questions and ideas go to
+the [discussions](https://github.com/mohamedTbarka/z/discussions); a star on
+this repository tells me the work is worth going on with.
